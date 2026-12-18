@@ -9,6 +9,7 @@ from secret_sweeper import main, scan_files, scan_history, scan_text
 GITHUB = "gh" + "p_" + "a1B2" * 9
 GOOGLE = "AI" + "za" + "x" * 35
 AWS = "AK" + "IA" + "ABCDEFGHIJKLMNOP"
+HUGGINGFACE = "hf" + "_" + "aB" * 17
 
 
 def git(root, *args):
@@ -32,6 +33,12 @@ class SecretSweeper(unittest.TestCase):
     def test_private_key_and_aws(self):
         text = "-----BEGIN RSA " + "PRIVATE KEY-----\n" + AWS
         self.assertEqual([name for _, name, _ in scan_text(text)], ["Private key", "AWS access key"])
+
+    def test_huggingface_token(self):
+        hits = list(scan_text(f"HF_TOKEN = '{HUGGINGFACE}'\n"))
+        self.assertEqual(hits, [(1, "Hugging Face token", HUGGINGFACE[:6] + "...")])
+        self.assertNotIn(HUGGINGFACE, str(hits))
+        self.assertEqual(list(scan_text("hf" + "_" + "aB" * 16)), [])
 
     def test_clean_text_and_ignore_comment(self):
         self.assertEqual(list(scan_text("sk-short\nhello = 'world'\n")), [])
