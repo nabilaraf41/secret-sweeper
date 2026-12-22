@@ -1,5 +1,6 @@
 """Find API keys, tokens and private keys in a project and its git history. Prints masked values only."""
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -45,7 +46,7 @@ def tracked_files(root):
     return [p for p in root.rglob("*") if p.is_file() and ".git" not in p.parts]
 
 
-def scan_files(root):
+def scan_file_records(root):
     found = []
     for path in tracked_files(root):
         try:
@@ -53,8 +54,13 @@ def scan_files(root):
         except (UnicodeDecodeError, OSError):
             continue
         rel = path.relative_to(root).as_posix()
-        found += [f"{rel}:{n}  {name}  {value}" for n, name, value in scan_text(text)]
+        for n, name, value in scan_text(text):
+            found.append({"file": rel, "line": n, "rule": name, "value": value})
     return found
+
+
+def scan_files(root):
+    return [f"{r['file']}:{r['line']}  {r['rule']}  {r['value']}" for r in scan_file_records(root)]
 
 
 def scan_history(root):
@@ -77,8 +83,18 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="secret-sweeper", description=__doc__)
     p.add_argument("root", nargs="?", default=".")
     p.add_argument("--history", action="store_true", help="also scan every commit in git history")
+    p.add_argument("--json", action="store_true", help="print findings as JSON")
     a = p.parse_args(argv)
     root = Path(a.root).resolve()
+    if a.json:
+        records = scan_file_records(root)
+        if a.history:
+            for item in scan_history(root):
+                commit_path, rule, value = item.split("  ", 2)
+                commit, _, rel = commit_path.partition(" ")
+                records.append({"file": rel, "line": None, "rule": rule, "value": value, "commit": commit})
+        print(json.dumps(records, indent=2))
+        return bool(records)
     found = scan_files(root)
     if a.history:
         found += [f"history {x}" for x in scan_history(root)]

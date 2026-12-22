@@ -1,6 +1,9 @@
+import io
+import json
 import subprocess
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 from secret_sweeper import main, scan_files, scan_history, scan_text
@@ -67,6 +70,21 @@ class SecretSweeper(unittest.TestCase):
         (self.root / "a.py").write_text(AWS)
         git(self.root, "add", ".")
         self.assertTrue(main([str(self.root)]))
+
+    def test_json_output_is_valid_and_masked(self):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.assertFalse(main([str(self.root), "--json"]))
+        self.assertEqual(json.loads(buf.getvalue()), [])
+
+        (self.root / "a.py").write_text(f"KEY = '{AWS}'\n")
+        git(self.root, "add", "a.py")
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.assertTrue(main([str(self.root), "--json"]))
+        data = json.loads(buf.getvalue())
+        self.assertEqual(data, [{"file": "a.py", "line": 1, "rule": "AWS access key", "value": AWS[:6] + "..."}])
+        self.assertNotIn(AWS, buf.getvalue())
 
 
 if __name__ == "__main__":
