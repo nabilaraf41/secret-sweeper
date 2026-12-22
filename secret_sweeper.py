@@ -16,11 +16,13 @@ RULES = {
     "Stripe live key": r"\b[rs]k_live_[A-Za-z0-9]{20,}\b",
     "Meta access token": r"\bEAA[A-Za-z0-9]{80,}\b",
     "Hugging Face token": r"\bhf_[A-Za-z]{34,}\b",
+    "npm token": r"\bnpm_[A-Za-z0-9]{36}\b",
+    "GitLab personal access token": r"\bglpat-[A-Za-z0-9_-]{20,}\b",
     "Private key": r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----",
 }
 # Fixed text every rule needs: a plain `in` check is far faster than regex on huge lines.
 HINTS = ("AKIA", "ASIA", "ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_", "sk-", "AIza", "xox",
-         "k_live_", "EAA", "hf_", "PRIVATE KEY")
+         "k_live_", "EAA", "hf_", "npm_", "glpat-", "PRIVATE KEY")
 RULES = {name: re.compile(rx) for name, rx in RULES.items()}
 IGNORE = "secret-sweeper: ignore"
 
