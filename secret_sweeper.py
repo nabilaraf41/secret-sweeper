@@ -72,7 +72,7 @@ def scan_history(root):
         if line.startswith("commit "):
             commit = line[7:]
         elif line.startswith("+++ b/"):
-            path = line[6:]
+            path = line[6:].rstrip("\t")  # git adds a tab after names with spaces
         elif line.startswith("+") and not line.startswith("+++"):
             for _, name, value in scan_text(line[1:]):
                 found.add(f"{commit} {path}  {name}  {value}")
@@ -90,7 +90,7 @@ def main(argv=None):
         records = scan_file_records(root)
         if a.history:
             for item in scan_history(root):
-                commit_path, rule, value = item.split("  ", 2)
+                commit_path, rule, value = item.rsplit("  ", 2)
                 commit, _, rel = commit_path.partition(" ")
                 records.append({"file": rel, "line": None, "rule": rule, "value": value, "commit": commit})
         print(json.dumps(records, indent=2))

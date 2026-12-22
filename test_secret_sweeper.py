@@ -86,6 +86,16 @@ class SecretSweeper(unittest.TestCase):
         self.assertEqual(data, [{"file": "a.py", "line": 1, "rule": "AWS access key", "value": AWS[:6] + "..."}])
         self.assertNotIn(AWS, buf.getvalue())
 
+    def test_json_history_file_name_with_double_space(self):
+        (self.root / "odd  name.py").write_text(AWS)
+        git(self.root, "add", ".")
+        git(self.root, "commit", "-qm", "x")
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            main([str(self.root), "--json", "--history"])
+        self.assertEqual({(r["file"], r["rule"]) for r in json.loads(buf.getvalue())},
+                         {("odd  name.py", "AWS access key")})
+
 
 if __name__ == "__main__":
     unittest.main()
