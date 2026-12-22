@@ -56,7 +56,7 @@ It exits with 1 if it finds something. One file, no dependencies, Python 3.8+.
 
 ## What it finds
 
-AWS access keys · GitHub tokens · OpenAI and Anthropic keys · Google API keys · Slack tokens · Stripe live keys · Meta access tokens · Hugging Face tokens · private keys (`-----BEGIN ... PRIVATE KEY-----`)
+AWS access keys · GitHub tokens · OpenAI and Anthropic keys · Google API keys · Slack tokens · Stripe live keys · Meta access tokens · Hugging Face tokens · npm tokens · GitLab tokens · private keys (`-----BEGIN ... PRIVATE KEY-----`)
 
 A line with `secret-sweeper: ignore` in it is skipped, for test data and docs.
 
