@@ -43,6 +43,10 @@ class SecretSweeper(unittest.TestCase):
         self.assertNotIn(HUGGINGFACE, str(hits))
         self.assertEqual(list(scan_text("hf" + "_" + "aB" * 16)), [])
 
+    def test_anthropic_key_reported_once(self):
+        hits = list(scan_text("sk" + "-ant-" + "a1B2c3" * 6))
+        self.assertEqual([name for _, name, _ in hits], ["Anthropic key"])
+
     def test_clean_text_and_ignore_comment(self):
         self.assertEqual(list(scan_text("sk-short\nhello = 'world'\n")), [])
         self.assertEqual(list(scan_text(f"{GITHUB}  # secret-sweeper: ignore")), [])

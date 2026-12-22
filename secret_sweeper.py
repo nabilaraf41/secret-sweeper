@@ -9,7 +9,7 @@ from pathlib import Path
 RULES = {
     "AWS access key": r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b",
     "GitHub token": r"\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,})\b",
-    "OpenAI key": r"\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b",
+    "OpenAI key": r"\bsk-(?!ant-)(?:proj-)?[A-Za-z0-9_-]{20,}\b",
     "Anthropic key": r"\bsk-ant-[A-Za-z0-9_-]{20,}\b",
     "Google API key": r"\bAIza[0-9A-Za-z_-]{35}\b",
     "Slack token": r"\bxox[abprs]-[A-Za-z0-9-]{10,}\b",
