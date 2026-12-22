@@ -18,6 +18,7 @@ Values are always masked, so the output is safe to paste in a chat or a CI log.
 pip install git+https://github.com/nabilaraf41/secret-sweeper
 secret-sweeper              # files git tracks, in this folder
 secret-sweeper --history    # plus every commit, on every branch
+secret-sweeper --json       # same findings as JSON, for other tools
 ```
 
 Or grab the single file: `curl -O https://raw.githubusercontent.com/nabilaraf41/secret-sweeper/main/secret_sweeper.py`.
@@ -28,7 +29,7 @@ Or grab the single file: `curl -O https://raw.githubusercontent.com/nabilaraf41/
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/nabilaraf41/secret-sweeper
-    rev: v0.1.0
+    rev: v0.2.0
     hooks:
       - id: secret-sweeper
 ```
@@ -55,7 +56,7 @@ It exits with 1 if it finds something. One file, no dependencies, Python 3.8+.
 
 ## What it finds
 
-AWS access keys · GitHub tokens · OpenAI and Anthropic keys · Google API keys · Slack tokens · Stripe live keys · Meta access tokens · private keys (`-----BEGIN ... PRIVATE KEY-----`)
+AWS access keys · GitHub tokens · OpenAI and Anthropic keys · Google API keys · Slack tokens · Stripe live keys · Meta access tokens · Hugging Face tokens · private keys (`-----BEGIN ... PRIVATE KEY-----`)
 
 A line with `secret-sweeper: ignore` in it is skipped, for test data and docs.
 
