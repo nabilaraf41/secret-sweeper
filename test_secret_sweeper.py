@@ -101,5 +101,27 @@ class SecretSweeper(unittest.TestCase):
                          {("odd  name.py", "AWS access key")})
 
 
+
+class NpmGitLabTokenRules(unittest.TestCase):
+    def test_finds_and_masks_npm_and_gitlab_tokens(self):
+        npm = "np" + "m_" + "aB3" * 12
+        gitlab = "gl" + "pat-" + "aB3_" * 5
+        hits = list(scan_text(f"{npm}\n{gitlab}\n"))
+        self.assertEqual([(n, name) for n, name, _ in hits], [(1, "npm token"), (2, "GitLab token")])
+        self.assertNotIn(npm, str(hits))
+        self.assertNotIn(gitlab, str(hits))
+        self.assertEqual(list(scan_text("np" + "m_" + "aB3" * 11)), [])
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+
+
+
+
+
+
+
+
