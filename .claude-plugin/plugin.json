@@ -1,7 +1,7 @@
 {
   "name": "secret-sweeper",
   "description": "Find API keys, tokens and private keys in code and git history",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": {"name": "MD Anwar Nabil Araf"},
   "homepage": "https://github.com/nabilaraf41/secret-sweeper",
   "license": "MIT"

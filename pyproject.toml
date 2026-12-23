@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "secret-sweeper"
-version = "0.2.0"
+version = "0.3.0"
 description = "Find API keys, tokens and private keys in your code and git history"
 readme = "README.md"
 license = {text = "MIT"}
