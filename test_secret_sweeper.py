@@ -13,6 +13,9 @@ GITHUB = "gh" + "p_" + "a1B2" * 9
 GOOGLE = "AI" + "za" + "x" * 35
 AWS = "AK" + "IA" + "ABCDEFGHIJKLMNOP"
 HUGGINGFACE = "hf" + "_" + "aB" * 17
+NPM = "npm" + "_" + "aB" * 18
+GITLAB = "glpat-" + "aB" * 10
+
 
 
 def git(root, *args):
@@ -42,6 +45,18 @@ class SecretSweeper(unittest.TestCase):
         self.assertEqual(hits, [(1, "Hugging Face token", HUGGINGFACE[:6] + "...")])
         self.assertNotIn(HUGGINGFACE, str(hits))
         self.assertEqual(list(scan_text("hf" + "_" + "aB" * 16)), [])
+
+    def test_npm_token(self):
+        hits = list(scan_text(f"NPM_TOKEN = '{NPM}'\n"))
+        self.assertEqual(hits, [(1, "npm token", NPM[:6] + "...")])
+        self.assertNotIn(NPM, str(hits))
+        self.assertEqual(list(scan_text("npm" + "_" + "aB" * 17)), [])
+    
+    def test_gitlab_token(self):
+        hits = list(scan_text(f"GITLAB_TOKEN = '{GITLAB}'\n"))
+        self.assertEqual(hits, [(1, "GitLab personal access token", GITLAB[:6] + "...")])
+        self.assertNotIn(GITLAB, str(hits))
+        self.assertEqual(list(scan_text("glpat-" + "aB" * 9)), [])
 
     def test_anthropic_key_reported_once(self):
         hits = list(scan_text("sk" + "-ant-" + "a1B2c3" * 6))
