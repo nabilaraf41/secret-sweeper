@@ -29,7 +29,7 @@ Or grab the single file: `curl -O https://raw.githubusercontent.com/nabilaraf41/
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/nabilaraf41/secret-sweeper
-    rev: v0.2.0
+    rev: v0.3.0
     hooks:
       - id: secret-sweeper
 ```
